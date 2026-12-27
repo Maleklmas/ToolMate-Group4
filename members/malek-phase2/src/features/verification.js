@@ -11,6 +11,18 @@ const {
 } = require("../utils/errors");
 const { requireAdmin } = require("../middleware/auth");
 
+function isValidDomain(domain) {
+  if (domain.length > 253) return false;
+
+  const labels = domain.split(".");
+
+  return labels.length >= 2 && labels.every((label) =>
+    label.length > 0 &&
+    label.length <= 63 &&
+    /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
+  );
+}
+
 function isValidEmail(email) {
   if (typeof email !== "string" || email.length === 0 || email.length > 254) {
     return false;
@@ -23,16 +35,11 @@ function isValidEmail(email) {
   }
 
   const domain = email.slice(atIndex + 1);
-  const dotIndex = domain.indexOf(".");
 
-  if (dotIndex <= 0 || dotIndex === domain.length - 1) {
-    return false;
-  }
+  if (!isValidDomain(domain)) return false;
 
   for (const character of email) {
-    if (character.trim() === "") {
-      return false;
-    }
+    if (character.trim() === "") return false;
   }
 
   return true;
