@@ -65,3 +65,20 @@ A historical scan is not a substitute for a current scan. A zero-misconfiguratio
 | Reviewer | Date | Decision | Comments |
 |---|---|---|---|
 | Wesam | Pending | Pending | To be recorded after reviewing the audit PR |
+## Final Evidence Update — 2026-12-27
+
+| Audit item | Latest evidence | Status |
+|---|---|---|
+| Current tests | 55/55 passed; 96.95% statements coverage | PASS |
+| Main CI | Build, Docker scan and SonarQube jobs succeeded | PASS |
+| Trivy image SARIF | Zero CRITICAL/HIGH results | PASS within configured scope |
+| Trivy lower severities | Not included in current SARIF | NOT VERIFIED |
+| Trivy misconfiguration/secrets | Not included in current image scan step | NOT VERIFIED |
+| npm audit | 18 moderate, zero high/critical | OPEN / DEFERRED |
+| Current branch protection screenshot | Not attached | OPEN |
+| Current runner screenshot | Not attached | OPEN |
+| Current Sonar metrics screenshot | Not attached | OPEN |
+
+The previous report of 78 Trivy vulnerabilities is historical and cannot be considered resolved by a SARIF report restricted to CRITICAL and HIGH severities.
+
+The npm audit findings remain moderate and are deferred pending a separate compatible Jest major-version upgrade.

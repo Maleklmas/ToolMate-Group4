@@ -99,3 +99,10 @@ This is one improvement cycle on a small academic project. It demonstrates a mea
 | GitHub Issues #13 and #14 | Defect traceability |
 | Merged defect PR | Review and integration evidence |
 | `sqa-plan-v2.md` | Updated process rule |
+## Final Measurement Update — 2026-12-27
+
+The full post-change regression suite passed 55/55 tests.
+
+The pre-fix evidence recorded four failing targeted cases across the two affected test suites. The corrections were merged after peer review and successful CI.
+
+This provides a measured before/after outcome for the regression-first testing improvement. It does not establish a statistically significant long-term reduction in defects.
