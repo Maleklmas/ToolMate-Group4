@@ -20,6 +20,23 @@ describe('F4 Booking & Conflict Engine', () => {
     expect(res.status).toBe(400);
   });
 
+test('rejects impossible calendar dates and accepts leap days only in leap years', async () => {
+    const impossible = await ctx.booking(
+      borrower, tool._id, '2027-02-30', '2027-03-03'
+    );
+
+    const nonLeapDay = await ctx.booking(
+      borrower, tool._id, '2027-02-29', '2027-03-02'
+    );
+
+    const validLeapDay = await ctx.booking(
+      borrower, tool._id, '2028-02-29', '2028-03-01'
+    );
+
+    expect(impossible.status).toBe(400);
+    expect(nonLeapDay.status).toBe(400);
+    expect(validLeapDay.status).toBe(201);
+  });
   test('TC-02: 1 day is accepted (201)', async () => {
     const res = await ctx.booking(borrower, tool._id, '2027-01-10', '2027-01-11');
     expect(res.status).toBe(201);

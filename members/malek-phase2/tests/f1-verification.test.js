@@ -52,6 +52,21 @@ describe("F1 Resident Verification", () => {
     expect(res.body.fields).toContain("email");
   });
 
+test.each([
+    ["consecutive dots", "user@tool..test"],
+    ["leading hyphen", "user@-tool.test"],
+    ["trailing hyphen", "user@tool-.test"],
+    ["domain label longer than 63 characters", `user@${"a".repeat(64)}.test`],
+  ])("rejects malformed email domain: %s", async (_description, email) => {
+    const res = await request(ctx.app).post("/api/users/register").send({
+      name: "Lina",
+      email,
+      houseNumber: "Villa 3",
+    });
+
+    expect(res.status).toBe(400);
+    expect(res.body.fields).toContain("email");
+  });
   test("rejects a duplicate email with 409", async () => {
     const body = {
       name: "Lina",

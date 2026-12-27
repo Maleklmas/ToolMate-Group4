@@ -6,8 +6,20 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** Parses a YYYY-MM-DD string as a UTC date, or returns null when invalid. */
 function parseDate(value) {
   if (typeof value !== 'string' || !ISO_DATE.test(value)) return null;
+
+  const [year, month, day] = value.split('-').map(Number);
   const date = new Date(`${value}T00:00:00Z`);
-  return Number.isNaN(date.getTime()) ? null : date;
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  return date;
 }
 
 /** Number of rental days between start (inclusive) and end (exclusive). */
