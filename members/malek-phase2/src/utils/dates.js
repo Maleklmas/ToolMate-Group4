@@ -5,7 +5,6 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Parses a YYYY-MM-DD string as a UTC date, or returns null when invalid. */
 function parseDate(value) {
-  debugger; // TEMP: controlled quality-gate demonstration
   if (typeof value !== 'string' || !ISO_DATE.test(value)) return null;
 
   const [year, month, day] = value.split('-').map(Number);
