@@ -1,0 +1,27 @@
+
+## F1 register owner and borrower, admin verifies both
+Verified
+Verified
+
+## F2 invalid listing -> 400 with failing fields (TC-10)
+{"error":"BadRequest","message":"Invalid listing: name, category, deposit","fields":[{"field":"name","message":"is required"},{"field":"category","message":"is required"},{"field":"deposit","message":"must be a number from 0 to 10000"}]}
+
+## F2 valid listing -> 201
+{"id":"2c3edcca-a256-49cb-b3a8-447561399e3e","name":"Tile cutter","category":"Hand tools","deposit":30,"status":"Available","ownerId":"0b38b976-907a-4972-afa0-c45be2a7126b"}
+
+## F3 public search hides the house number (TC-06)
+{"count":1,"tools":[{"id":"2c3edcca-a256-49cb-b3a8-447561399e3e","name":"Tile cutter","category":"Hand tools","deposit":30,"status":"Available","ownerId":"0b38b976-907a-4972-afa0-c45be2a7126b"}]}
+
+## F4 book 2 days, owner approves
+{"id":"49a8bef7-d8ca-497d-99aa-edaff90424e9","toolId":"2c3edcca-a256-49cb-b3a8-447561399e3e","borrowerId":"862013d9-609f-46e2-9560-66b6f2b346f5","ownerId":"0b38b976-907a-4972-afa0-c45be2a7126b","startDate":"2027-09-01","endDate":"2027-09-03","days":2,"status":"Pending"}
+Approved
+
+## F5 handover with the PIN
+CheckedOut
+
+## F6 damaged return without note -> 400 (TC-11)
+{"error":"BadRequest","message":"Invalid return: note","fields":[{"field":"note","message":"is required when the tool is damaged"}]}
+
+## F6 good return -> Completed, tool Available (TC-11)
+{"id":"49a8bef7-d8ca-497d-99aa-edaff90424e9","toolId":"2c3edcca-a256-49cb-b3a8-447561399e3e","borrowerId":"862013d9-609f-46e2-9560-66b6f2b346f5","ownerId":"0b38b976-907a-4972-afa0-c45be2a7126b","startDate":"2027-09-01","endDate":"2027-09-03","days":2,"status":"Completed","condition":"Good","rating":5,"returnedBy":"862013d9-609f-46e2-9560-66b6f2b346f5","closedAt":"2026-12-21T18:50:43.865Z"}
+{"id":"2c3edcca-a256-49cb-b3a8-447561399e3e","name":"Tile cutter","category":"Hand tools","deposit":30,"status":"Available","ownerId":"0b38b976-907a-4972-afa0-c45be2a7126b"}

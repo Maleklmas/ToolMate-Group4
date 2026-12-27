@@ -1,0 +1,5 @@
+# ToolMate JS: changes made on top of the built-in default profile (from /api/qualityprofiles/changelog)
+2026-12-21T18:37:43 ACTIVATED javascript:S1067 {'severity': 'CRITICAL', 'prioritizedRule': 'false', 'max': '3'}
+2026-12-21T18:37:43 ACTIVATED javascript:S138 {'severity': 'MAJOR', 'prioritizedRule': 'false', 'max': '60'}
+2026-12-21T18:37:43 ACTIVATED javascript:S1541 {'severity': 'CRITICAL', 'prioritizedRule': 'false', 'maximumFunctionComplexityThreshold': '10'}
+(javascript:S1135 deactivated: it is not active in 'Sonar way core', deactivate_rule is a no-op kept for fresh set-ups)

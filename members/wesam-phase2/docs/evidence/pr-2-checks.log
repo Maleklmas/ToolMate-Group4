@@ -1,0 +1,154 @@
+Local pull request #2: ci/docker -> main
+Head commit: ad9dd8b  Date: 2026-12-21T18:36:34Z
+
+===== commit-convention =====
+commit-convention: all commit subjects follow Conventional Commits
+===== build-and-test =====
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 266/266 )
+Branches     : 96.52% ( 111/115 )
+Functions    : 100% ( 65/65 )
+Lines        : 100% ( 252/252 )
+================================================================================
+
+Test Suites: 6 passed, 6 total
+Tests:       36 passed, 36 total
+Snapshots:   0 total
+Time:        0.932 s, estimated 1 s
+Ran all test suites.
+===== docker-build-and-scan =====
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.69kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.9s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 0.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 188B done
+#5 DONE 0.0s
+
+#6 [deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#6 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 17.46kB done
+#7 DONE 0.0s
+
+#8 [deps 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [deps 3/4] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [test 3/4] COPY tests ./tests
+#10 CACHED
+
+#11 [test 2/4] COPY src ./src
+#11 CACHED
+
+#12 [deps 4/4] RUN npm ci --no-audit --no-fund
+#12 CACHED
+
+#13 [test 1/4] COPY eslint.config.js jest.config.js ./
+#13 CACHED
+
+#14 [test 4/4] RUN npm run lint && npm run test:ci
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:2fde21ea72ee710df7bffaaf82e8b6f601e47d1e98038c2cdb20ebb5142b3e6a done
+#15 exporting config sha256:42bd79d75b2622d326c2eb95c8e60cff35a2a2a8b14ffd35d74739c0fee205bf done
+#15 exporting attestation manifest sha256:fe454726214058e47a35ed5d241680f366afb595e97e74fbe865d22cb526a34a 0.0s done
+#15 exporting manifest list sha256:7c355480399eb8d6255e4900579965970b74726f851f7a3d8a616dd62ffebe46 done
+#15 naming to docker.io/library/toolmate-api:test
+#15 naming to docker.io/library/toolmate-api:test done
+#15 unpacking to docker.io/library/toolmate-api:test 0.0s done
+#15 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/6xkrwq6bt0hm10i56yriwohs5
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.69kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 188B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 686B done
+#6 DONE 0.0s
+
+#7 [prod-deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#7 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime 4/6] COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+#8 CACHED
+
+#9 [runtime 3/6] WORKDIR /app
+#9 CACHED
+
+#10 [prod-deps 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [prod-deps 3/4] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [runtime 5/6] COPY --chown=node:node package.json ./
+#12 CACHED
+
+#13 [runtime 2/6] RUN apk upgrade --no-cache  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-*  && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#13 CACHED
+
+#14 [prod-deps 4/4] RUN npm ci --omit=dev --no-audit --no-fund
+#14 CACHED
+
+#15 [runtime 6/6] COPY --chown=node:node src ./src
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:e92101fc1987a6ab9302b27b8776e7d4b1742638bc2f32dd498e09e6b4134b04 done
+#16 exporting config sha256:2bd434944ff401f330508afe89d289d04b30db17605c1f73c1006d772750c948 done
+#16 exporting attestation manifest sha256:669d59aecb8cdbd667befd98d9002591e0af7afeb67c2e09fca3a0d33c859ef3 0.0s done
+#16 exporting manifest list sha256:f7b9f823ae435abe0d610f5c08b24d562fe7e539b6a9c6558ad79395096d84f9 done
+#16 naming to docker.io/library/toolmate-api:local
+#16 naming to docker.io/library/toolmate-api:local done
+#16 unpacking to docker.io/library/toolmate-api:local done
+#16 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/xr772g7m11m3hgul55ounrts9
+--- Trivy report (HIGH, CRITICAL) ---
+--- Trivy gate: CRITICAL with a fix available ---
+Trivy gate passed: 0 fixable critical vulnerabilities
+
+===== summary =====
+commit-convention: pass
+build-and-test: pass
+docker-build-and-scan: pass
+dependency-review: pass (no dependency change)

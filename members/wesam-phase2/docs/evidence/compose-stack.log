@@ -1,0 +1,28 @@
+Compose stack evidence (2026-12-21T18:36:18Z)
+
+$ docker compose ps
+SERVICE     IMAGE                 STATUS                        PORTS
+api         toolmate-api:local    Up 7 minutes (healthy)        0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+mongo       mongo:7.0             Up 7 minutes (healthy)        27017/tcp
+sonar-db    postgres:17-alpine    Up 7 minutes (healthy)        5432/tcp
+sonarqube   sonarqube:community   Up About a minute (healthy)   0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp
+
+$ docker volume ls --filter name=toolmate
+toolmate-trivy-cache
+toolmate_mongo-data
+toolmate_sonar-db-data
+toolmate_sonarqube-data
+toolmate_sonarqube-extensions
+toolmate_sonarqube-logs
+
+$ curl localhost:3000/health
+{"status":"ok"}
+
+$ curl -X POST localhost:3000/api/users/register  (stored in MongoDB)
+{"id":"76312322-fa3a-4d4c-8510-2caeb9078e2e","name":"Compose smoke","status":"Pending","role":"resident","token":"<redacted>"}
+
+$ docker exec toolmate-api-1 id
+uid=1000(node) gid=1000(node) groups=1000(node)
+
+$ curl localhost:9000/api/system/status
+{"id":"303924D4-AaKZ3buN_ZKuWGHgs27d","version":"26.12.0.136340","status":"UP"}
