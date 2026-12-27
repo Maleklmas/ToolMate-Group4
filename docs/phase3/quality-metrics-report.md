@@ -398,3 +398,23 @@ The final comparison must map each explicit Phase 1 quality objective to the cor
 - `10-sonarqube-quality-gate.json`
 - Previous Trivy and npm audit reports in the evidence folder
 - GitHub Issues #2, #3, #10, #11, #13 and #14
+## Final Evidence Update — 2026-12-27
+
+Latest measured Jest results:
+
+- 7/7 suites passed.
+- 55/55 tests passed.
+- Statements: 96.95%.
+- Branches: 95.00%.
+- Functions: 98.57%.
+- Lines: 97.67%.
+
+Issue lifecycle MTTR: 10.84 minutes, calculated from six actual GitHub creation/closure timestamp pairs. This is elapsed lifecycle time and not active developer repair time.
+
+Provisional application defect density: 7.66 defects/KLOC, using four application defects and historical SonarQube ncloc of 522. A current Sonar ncloc export is needed for final confirmation.
+
+Trivy SARIF: zero CRITICAL/HIGH results within configured report scope. It is not an all-severity result.
+
+npm audit: 18 moderate, zero high and zero critical. Findings remain unresolved/deferred for a separate compatible Jest upgrade.
+
+The latest inspected main Actions run completed build-and-test, docker-build-and-scan and sonarqube-quality-gate successfully.

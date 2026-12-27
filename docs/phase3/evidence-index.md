@@ -28,3 +28,8 @@ Screenshots still required for final submission:
 The evidence folder is maintained locally at:
 
 `C:\Users\malek\Desktop\ToolMate-Phase3-Evidence`
+| E-AUDIT01 | `final-audit-results.md` | Consolidated final audit results and limitations |
+| E-AUDIT02 | `26-trivy-summary.txt` | Current Trivy SARIF summary |
+| E-AUDIT03 | `25-defect-timestamps.csv` | Actual issue lifecycle timestamps and MTTR |
+| E-AUDIT04 | `26-npm-vulnerability-details.csv` | Current npm audit package findings |
+| E-AUDIT05 | GitHub Actions run `52156600559` | Latest inspected main pipeline run |
