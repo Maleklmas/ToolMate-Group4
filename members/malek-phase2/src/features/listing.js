@@ -42,6 +42,14 @@ function listingRouter(store) {
 
   router.put('/:id', asyncHandler(async (req, res) => {
     const tool = await loadOwnTool(store, req.params.id, req.user);
+
+    if (
+      req.body &&
+      req.body.description !== undefined &&
+      typeof req.body.description !== 'string'
+    ) {
+      throw badRequest('Invalid listing', { fields: ['description'] });
+    }
     const merged = { ...tool, ...req.body };
     const errors = validateListing(merged);
     if (errors.length > 0) throw badRequest('Invalid listing', { fields: errors });

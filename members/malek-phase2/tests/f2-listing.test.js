@@ -36,6 +36,32 @@ describe('F2 Tool Listing', () => {
     expect(missing.status).toBe(404);
   });
 
+  test('rejects non-string descriptions and preserves the existing description', async () => {
+    const tool = await ctx.tool(owner, {
+      description: 'Original description',
+    });
+
+    for (const description of [123, { invalid: true }, ['invalid']]) {
+      const res = await request(ctx.app)
+        .put(`/api/tools/${tool._id}`)
+        .set(owner.auth)
+        .send({ description });
+
+      expect(res.status).toBe(400);
+      expect(res.body.fields).toContain('description');
+    }
+
+    const stored = await ctx.store.findOne('tools', { _id: tool._id });
+    expect(stored.description).toBe('Original description');
+
+    const valid = await request(ctx.app)
+      .put(`/api/tools/${tool._id}`)
+      .set(owner.auth)
+      .send({ description: 'Updated description' });
+
+    expect(valid.status).toBe(200);
+    expect(valid.body.description).toBe('Updated description');
+  });
   test('deletes a listing unless it has an active booking', async () => {
     const borrower = await ctx.resident();
     const free = await ctx.tool(owner);
