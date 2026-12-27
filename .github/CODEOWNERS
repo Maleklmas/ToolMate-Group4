@@ -1,0 +1,14 @@
+﻿*                               @vwte @Maleklmas
+/members/malek-phase2/src/features/search.js         @vwte @Maleklmas
+/members/malek-phase2/src/features/booking.js        @vwte @Maleklmas
+/members/malek-phase2/src/features/verification.js   @Maleklmas @vwte
+/members/malek-phase2/src/middleware/                @Maleklmas @vwte
+/members/malek-phase2/src/features/handover.js       @Maleklmas @vwte
+/members/malek-phase2/src/features/listing.js        @vwte @Maleklmas
+/members/malek-phase2/src/features/return.js         @vwte @Maleklmas
+/members/malek-phase2/.github/                       @vwte @Maleklmas
+/members/malek-phase2/Dockerfile                     @vwte @Maleklmas
+/members/malek-phase2/docker-compose.yml             @vwte @Maleklmas
+/members/malek-phase2/sonar-project.properties       @vwte @Maleklmas
+/members/malek-phase2/tests/                         @Maleklmas @vwte
+/members/malek-phase2/docs/                          @vwte @Maleklmas
