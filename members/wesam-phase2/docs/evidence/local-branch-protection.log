@@ -1,0 +1,15 @@
+Local branch protection demonstration (2026-12-21T18:27:05Z)
+
+$ git switch main && git commit --allow-empty -m "feat: direct commit to main"
+pre-commit: direct commits to main are blocked. Create a branch and use scripts/merge-pr.sh.
+exit code: 1
+
+$ git commit --allow-empty -m "added stuff"   (on a feature branch)
+Commit subjects that do not follow Conventional Commits:
+  - added stuff
+Expected: <type>(<scope>): <description>, e.g. feat(f2): validate listings (#1)
+exit code: 1
+
+$ echo SONAR_TOKEN=x > .env && git add -f .env && git commit -m "chore: add env"
+pre-commit: .env must never be committed.
+exit code: 1

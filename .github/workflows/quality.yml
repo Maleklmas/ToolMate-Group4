@@ -1,4 +1,4 @@
-﻿name: ToolMate Phase 3 Quality Pipeline
+name: ToolMate Phase 3 Quality Pipeline
 
 on:
   pull_request:
@@ -98,6 +98,92 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
 
+  wesam-build-and-test:
+    name: wesam-build-and-test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: members/wesam-phase2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22.18.0
+          cache: npm
+          cache-dependency-path: members/wesam-phase2/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Tests and coverage
+        run: npm run test:ci
+
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+
+      - name: Upload Wesam coverage
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: wesam-coverage
+          path: members/wesam-phase2/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 7
+
+  wesam-docker-build-and-scan:
+    name: wesam-docker-build-and-scan
+    needs: wesam-build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Docker test stage
+        run: |
+          docker build \
+            -f members/wesam-phase2/Dockerfile \
+            --target test \
+            -t toolmate-wesam:test \
+            members/wesam-phase2
+
+      - name: Docker runtime build
+        run: |
+          docker build \
+            -f members/wesam-phase2/Dockerfile \
+            --target runtime \
+            -t toolmate-wesam-api:${{ github.sha }} \
+            members/wesam-phase2
+
+      - name: Trivy vulnerability report
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: toolmate-wesam-api:${{ github.sha }}
+          format: sarif
+          output: wesam-trivy-results.sarif
+          severity: CRITICAL,HIGH
+          exit-code: "0"
+
+      - name: Upload Wesam Trivy report
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: wesam-trivy-security-report
+          path: wesam-trivy-results.sarif
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Trivy critical vulnerability gate
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: toolmate-wesam-api:${{ github.sha }}
+          format: table
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
   dependency-audit:
     name: dependency-audit
     if: github.event_name == 'pull_request'
@@ -152,6 +238,8 @@ jobs:
     needs:
       - build-and-test
       - docker-build-and-scan
+      - wesam-build-and-test
+      - wesam-docker-build-and-scan
       - dependency-audit
       - commit-convention
     if: ${{ always() && github.event_name == 'pull_request' }}
@@ -164,14 +252,20 @@ jobs:
           DOCKER_RESULT: ${{ needs.docker-build-and-scan.result }}
           AUDIT_RESULT: ${{ needs.dependency-audit.result }}
           COMMIT_RESULT: ${{ needs.commit-convention.result }}
+          WESAM_BUILD_RESULT: ${{ needs.wesam-build-and-test.result }}
+          WESAM_DOCKER_RESULT: ${{ needs.wesam-docker-build-and-scan.result }}
         run: |
           echo "Build and test: $BUILD_RESULT"
           echo "Docker and scan: $DOCKER_RESULT"
           echo "Dependency audit: $AUDIT_RESULT"
           echo "Commit convention: $COMMIT_RESULT"
+          echo "Wesam build and test: $WESAM_BUILD_RESULT"
+          echo "Wesam Docker and scan: $WESAM_DOCKER_RESULT"
 
           if [[ "$BUILD_RESULT" != "success" ||
                 "$DOCKER_RESULT" != "success" ||
+                "$WESAM_BUILD_RESULT" != "success" ||
+                "$WESAM_DOCKER_RESULT" != "success" ||
                 "$AUDIT_RESULT" != "success" ||
                 "$COMMIT_RESULT" != "success" ]]; then
             echo "PR QUALITY GATE FAILED"

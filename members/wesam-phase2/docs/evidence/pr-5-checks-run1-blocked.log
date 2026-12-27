@@ -1,0 +1,303 @@
+Local pull request #5: feat/f2-listing -> main
+Head commit: 3bda20a  Date: 2026-12-21T18:46:40Z
+
+===== commit-convention =====
+commit-convention: all commit subjects follow Conventional Commits
+===== build-and-test =====
+
+=============================== Coverage summary ===============================
+Statements   : 94.51% ( 310/328 )
+Branches     : 92.56% ( 137/148 )
+Functions    : 95% ( 76/80 )
+Lines        : 94.55% ( 295/312 )
+================================================================================
+
+Test Suites: 7 passed, 7 total
+Tests:       38 passed, 38 total
+Snapshots:   0 total
+Time:        2.2 s
+Ran all test suites.
+===== sonarqube-quality-gate =====
+
+=============================== Coverage summary ===============================
+Statements   : 94.51% ( 310/328 )
+Branches     : 92.56% ( 137/148 )
+Functions    : 95% ( 76/80 )
+Lines        : 94.55% ( 295/312 )
+================================================================================
+
+Test Suites: 7 passed, 7 total
+Tests:       38 passed, 38 total
+Snapshots:   0 total
+Time:        1.526 s, estimated 2 s
+18:46:48.388 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+18:46:48.391 INFO  Project root configuration file: /usr/src/sonar-project.properties
+18:46:48.403 INFO  SonarScanner CLI 8.5.0.16571
+18:46:48.408 INFO  Linux 6.6.114.1-microsoft-standard-WSL2 amd64
+18:46:48.949 INFO  Communicating with SonarQube Community Build 26.12.0.136340
+18:46:48.950 INFO  JRE provisioning: os[linux], arch[x86_64]
+18:46:50.388 INFO  Starting SonarScanner Engine...
+18:46:50.389 INFO  Java 21.0.13.1 Eclipse Adoptium (64-bit)
+18:46:50.943 INFO  Load global settings
+18:46:51.006 INFO  Load global settings (done) | time=63ms
+18:46:51.012 INFO  Server id: 303924D4-AaKZ3buN_ZKuWGHgs27d
+18:46:51.233 INFO  Loading required plugins
+18:46:51.234 INFO  Load plugins index
+18:46:51.247 INFO  Load plugins index (done) | time=11ms
+18:46:51.248 INFO  Load/download plugins
+18:46:51.469 INFO  Load/download plugins (done) | time=221ms
+18:46:51.688 INFO  Load project settings for component key: 'toolmate'
+18:46:51.701 INFO  Load project settings for component key: 'toolmate' (done) | time=13ms
+18:46:51.716 INFO  Process project properties
+18:46:52.064 INFO  Process project properties (done) | time=347ms
+18:46:52.071 INFO  Project key: toolmate
+18:46:52.071 INFO  Base dir: /usr/src
+18:46:52.071 INFO  Working dir: /tmp/.scannerwork
+18:46:52.111 INFO  Load quality profiles
+18:46:52.135 INFO  Load quality profiles (done) | time=25ms
+18:46:52.157 INFO  Load active rules
+18:46:52.258 INFO  Load active rules (done) | time=100ms
+18:46:52.262 INFO  Load analysis cache
+18:46:52.273 INFO  Load analysis cache | time=10ms
+18:46:52.342 INFO  Preprocessing files...
+18:46:52.545 INFO  1 language detected in 22 preprocessed files (done) | time=202ms
+18:46:52.546 INFO  0 files ignored because of scm ignore settings
+18:46:52.547 INFO  Loading plugins for detected languages
+18:46:52.547 INFO  Load/download plugins
+18:46:53.081 INFO  Load/download plugins (done) | time=534ms
+18:46:53.179 INFO  Load project repositories
+18:46:53.246 INFO  Load project repositories (done) | time=66ms
+18:46:53.271 INFO  Indexing files...
+18:46:53.271 INFO  Project configuration:
+18:46:53.271 INFO    Excluded sources for coverage: src/server.js, src/store/mongoStore.js
+18:46:53.339 INFO  22 files indexed (done) | time=68ms
+18:46:53.340 INFO  Quality profile for js: ToolMate JS
+18:46:53.342 INFO  ------------- Run sensors on module ToolMate
+18:46:53.364 INFO  Load metrics repository
+18:46:53.376 INFO  Load metrics repository (done) | time=12ms
+18:46:53.605 INFO  Reflections took 50 ms to scan 1 urls, producing 30 keys and 313 values
+18:46:53.671 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+18:46:53.673 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=2ms
+18:46:53.673 INFO  Sensor IaC hadolint report Sensor [iac]
+18:46:53.674 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+18:46:53.674 INFO  Sensor Java Config Sensor [iac]
+18:46:53.674 INFO  There are no files to be analyzed for the Java language
+18:46:53.674 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+18:46:53.674 INFO  Sensor IaC Docker Sensor [iac]
+18:46:53.677 INFO  There are no files to be analyzed for the Docker language
+18:46:53.677 INFO  Sensor IaC Docker Sensor [iac] (done) | time=3ms
+18:46:53.677 INFO  Sensor HTML [web]
+18:46:53.683 INFO  Sensor HTML [web] (done) | time=6ms
+18:46:53.684 INFO  Sensor JavaScript/TypeScript Coverage [javascript]
+18:46:53.684 INFO  Analysing [/usr/src/coverage/lcov.info]
+18:46:53.762 INFO  Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=78ms
+18:46:53.762 INFO  Sensor TextAndSecretsSensor [text]
+18:46:53.778 INFO  Available processors: 20
+18:46:53.779 INFO  Using 20 threads for analysis.
+18:46:53.991 INFO  Start fetching files for the text and secrets analysis
+18:46:53.997 INFO  Using Git CLI to retrieve dirty files
+18:46:54.004 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+18:46:54.004 INFO  Starting the text and secrets analysis
+18:46:54.005 INFO  22 source files to be analyzed for the text and secrets analysis
+18:46:54.057 INFO  22/22 source files have been analyzed for the text and secrets analysis
+18:46:54.060 INFO  Sensor TextAndSecretsSensor [text] (done) | time=298ms
+18:46:54.062 INFO  ------------- Run sensors on project
+18:46:54.235 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript]
+18:46:54.430 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+18:46:54.430 INFO  Deploy location /opt/sonar-scanner/.sonar/js/node-runtime, tagetRuntime: /opt/sonar-scanner/.sonar/js/node-runtime/node,  version: /opt/sonar-scanner/.sonar/js/node-runtime/version.txt
+18:46:56.493 INFO  Using embedded Node.js runtime.
+18:46:56.493 INFO  Using Node.js executable: '/opt/sonar-scanner/.sonar/js/node-runtime/node'.
+18:46:58.372 INFO  Memory configuration: OS (15835 MB), Node.js (4288 MB).
+18:46:58.380 INFO  gRPC analyze-project server listening on 127.0.0.1:43507
+18:46:58.504 INFO  Plugin version: [14.6.0.46571]
+18:47:00.453 INFO  Found 0 tsconfig.json file(s): []
+18:47:01.813 INFO  22 source files to be analyzed
+18:47:01.813 INFO  Analyzing 22 file(s) using default options [lib: lib.es2024.d.ts, lib.dom.d.ts]
+18:47:01.813 INFO  22/22 source files have been analyzed
+18:47:01.821 INFO  Hit the cache for 0 out of 22
+18:47:01.822 INFO  Miss the cache for 22 out of 22: ANALYSIS_MODE_INELIGIBLE [22/22]
+18:47:01.822 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=7587ms
+18:47:01.822 INFO  Sensor IaC Project Sensor [iac]
+18:47:01.824 INFO  Sensor IaC Project Sensor [iac] (done) | time=2ms
+18:47:01.824 INFO  Sensor Zero Coverage Sensor
+18:47:01.824 INFO  Sensor Zero Coverage Sensor (done) | time=0ms
+18:47:01.824 INFO  ------------- Gather SCA dependencies on project
+18:47:01.828 INFO  Dependency analysis skipped
+18:47:01.832 INFO  SCM Publisher SCM provider for this project is: git
+18:47:01.833 INFO  SCM Publisher 4 source files to be analyzed
+18:47:01.893 WARN  Thread[#102,ForkJoinPool.commonPool-worker-1,5,main]: got smaller file timestamp on /usr/src (D:\), /usr/src/.git: 2026-12-21T18:47:01Z < 2026-12-21T18:47:01.8778804Z. Aborting measurement at resolution PT0.1221196S.
+18:47:02.307 INFO  SCM Publisher 4/4 source files have been analyzed (done) | time=473ms
+18:47:02.309 INFO  CPD Executor 1 file had no CPD blocks
+18:47:02.310 INFO  CPD Executor Calculating CPD for 13 files
+18:47:02.315 INFO  CPD Executor CPD calculation finished (done) | time=6ms
+18:47:02.341 INFO  SCM revision ID '3bda20a5c7d51b4be99696bfa111b594140567e1'
+18:47:02.435 INFO  Analysis report generated in 116ms, dir size=254.8 kB
+18:47:02.457 INFO  Analysis report compressed in 22ms, zip size=97.0 kB
+18:47:02.481 INFO  Analysis report uploaded in 24ms
+18:47:02.485 INFO  ------------- Check Quality Gate status
+18:47:02.485 INFO  Waiting for the analysis report to be processed (max 300s)
+18:47:07.578 ERROR QUALITY GATE STATUS: FAILED - View details on http://sonarqube:9000/dashboard?id=toolmate
+18:47:07.591 INFO  EXECUTION FAILURE
+18:47:07.592 INFO  Total time: 19.206s
+===== docker-build-and-scan =====
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.69kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.6s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 0.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 188B done
+#5 DONE 0.0s
+
+#6 [deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#6 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 23.78kB done
+#7 DONE 0.0s
+
+#8 [deps 4/4] RUN npm ci --no-audit --no-fund
+#8 CACHED
+
+#9 [deps 3/4] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [deps 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [test 1/4] COPY eslint.config.js jest.config.js ./
+#11 CACHED
+
+#12 [test 2/4] COPY src ./src
+#12 DONE 0.0s
+
+#13 [test 3/4] COPY tests ./tests
+#13 DONE 0.0s
+
+#14 [test 4/4] RUN npm run lint && npm run test:ci
+#14 0.280 
+#14 0.280 > toolmate@1.0.0 lint
+#14 0.280 > eslint .
+#14 0.280 
+#14 0.784 
+#14 0.784 > toolmate@1.0.0 test:ci
+#14 0.784 > jest --ci --coverage
+#14 0.784 
+#14 1.831 PASS tests/unit/bookingRules.test.js
+#14 2.133 PASS tests/app.test.js
+#14 2.139 PASS tests/f2.listing.test.js
+#14 2.172 PASS tests/f1.verification.test.js
+#14 2.205 PASS tests/f5.handover.test.js
+#14 2.248 PASS tests/f3.search.test.js
+#14 2.254 PASS tests/f4.booking.test.js
+#14 2.288 
+#14 2.288 =============================== Coverage summary ===============================
+#14 2.289 Statements   : 94.51% ( 310/328 )
+#14 2.289 Branches     : 92.56% ( 137/148 )
+#14 2.289 Functions    : 95% ( 76/80 )
+#14 2.289 Lines        : 94.55% ( 295/312 )
+#14 2.289 ================================================================================
+#14 2.305 
+#14 2.305 Test Suites: 7 passed, 7 total
+#14 2.305 Tests:       38 passed, 38 total
+#14 2.305 Snapshots:   0 total
+#14 2.305 Time:        1.278 s
+#14 2.305 Ran all test suites.
+#14 DONE 2.4s
+
+#15 exporting to image
+#15 exporting layers 0.1s done
+#15 exporting manifest sha256:607b7ea5f99c6188c85074e2e863ec23202f11386974e372567fc47c0f0b6b62 done
+#15 exporting config sha256:934b1599f19c40278366f50fcf9c2c78e538d4ef31fa440e354c195e1185681a done
+#15 exporting attestation manifest sha256:9ee6efc5b1358baffa3268aeba9f78eabfc51aaa3844ecffc838f18cfe4111b2 0.0s done
+#15 exporting manifest list sha256:394c8d2f95342d382a9036527578e82ae721561402859fba7d3751ef4949813e done
+#15 naming to docker.io/library/toolmate-api:test done
+#15 unpacking to docker.io/library/toolmate-api:test 0.1s done
+#15 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ptym26wpnuujvg8ippm4u5kw7
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.69kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 188B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 807B done
+#6 DONE 0.0s
+
+#7 [prod-deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#7 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#7 DONE 0.0s
+
+#8 [prod-deps 3/4] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [runtime 2/6] RUN apk upgrade --no-cache  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-*  && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
+#9 CACHED
+
+#10 [prod-deps 4/4] RUN npm ci --omit=dev --no-audit --no-fund
+#10 CACHED
+
+#11 [runtime 4/6] COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+#11 CACHED
+
+#12 [runtime 3/6] WORKDIR /app
+#12 CACHED
+
+#13 [prod-deps 2/4] WORKDIR /app
+#13 CACHED
+
+#14 [runtime 5/6] COPY --chown=node:node package.json ./
+#14 CACHED
+
+#15 [runtime 6/6] COPY --chown=node:node src ./src
+#15 DONE 0.1s
+
+#16 exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:e963d9fe4712cb6065834bbc0f8baad86f754e80ba2caa513ebb554ff5de78ec done
+#16 exporting config sha256:af64d2008a04e7ce728d654dd5e84c43e5aff7035162ba548c2f1b5845f8ce5d done
+#16 exporting attestation manifest sha256:34baccc0a92124e3da118fb28a3110401d981c9cc4ab10185795f0c7648b7203 0.0s done
+#16 exporting manifest list sha256:48e0306ac261e65ead1ba932b7cd628188a89e4176cb521592dc8c8f2c5c4ff2 done
+#16 naming to docker.io/library/toolmate-api:local done
+#16 unpacking to docker.io/library/toolmate-api:local 0.0s done
+#16 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/zit6pnchfkx9s2wcnd6dzmz2i
+--- Trivy report (HIGH, CRITICAL) ---
+--- Trivy gate: CRITICAL with a fix available ---
+Trivy gate passed: 0 fixable critical vulnerabilities
+
+===== summary =====
+commit-convention: pass
+build-and-test: pass
+sonarqube-quality-gate: FAIL
+docker-build-and-scan: pass
+dependency-review: pass (no dependency change)

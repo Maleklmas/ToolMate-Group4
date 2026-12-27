@@ -1,0 +1,63 @@
+{
+    "name": "ToolMate Gate",
+    "conditions": [
+        {
+            "id": "5f4dd2bc-f782-4ad0-8e60-aefb4f8be065",
+            "metric": "new_software_quality_reliability_rating",
+            "op": "GT",
+            "error": "1",
+            "isCaycCondition": false
+        },
+        {
+            "id": "8932e150-0a93-41f4-b623-9fc08edca9fc",
+            "metric": "new_software_quality_security_rating",
+            "op": "GT",
+            "error": "1",
+            "isCaycCondition": false
+        },
+        {
+            "id": "f6f3199e-8c08-434a-a03f-e33610d16f4f",
+            "metric": "new_security_hotspots_reviewed",
+            "op": "LT",
+            "error": "100",
+            "isCaycCondition": true
+        },
+        {
+            "id": "d4af6a7c-d6b0-472d-bdc9-9a47bd1ac263",
+            "metric": "new_software_quality_maintainability_rating",
+            "op": "GT",
+            "error": "1",
+            "isCaycCondition": false
+        },
+        {
+            "id": "17177ebd-2d7d-4bc0-a430-469c02f81617",
+            "metric": "new_coverage",
+            "op": "LT",
+            "error": "80",
+            "isCaycCondition": true
+        },
+        {
+            "id": "7f993016-cf3e-4770-bd96-5719e7c5ae6e",
+            "metric": "new_duplicated_lines_density",
+            "op": "GT",
+            "error": "3",
+            "isCaycCondition": true
+        }
+    ],
+    "isBuiltIn": false,
+    "actions": {
+        "rename": true,
+        "setAsDefault": true,
+        "copy": true,
+        "associateProjects": true,
+        "delete": true,
+        "manageConditions": true,
+        "delegate": true,
+        "manageAiCodeAssurance": false
+    },
+    "caycStatus": "non-compliant",
+    "isDefault": false,
+    "hasStandardConditions": false,
+    "hasMQRConditions": true,
+    "isAiCodeSupported": false
+}

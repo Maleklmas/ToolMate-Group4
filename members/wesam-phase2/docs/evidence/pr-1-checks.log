@@ -1,0 +1,24 @@
+Local pull request #1: ci/change-control -> main
+Head commit: 4e45009  Date: 2026-12-21T18:26:52Z
+
+===== commit-convention =====
+commit-convention: all commit subjects follow Conventional Commits
+===== build-and-test =====
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 266/266 )
+Branches     : 96.52% ( 111/115 )
+Functions    : 100% ( 65/65 )
+Lines        : 100% ( 252/252 )
+================================================================================
+
+Test Suites: 6 passed, 6 total
+Tests:       36 passed, 36 total
+Snapshots:   0 total
+Time:        0.923 s, estimated 1 s
+Ran all test suites.
+
+===== summary =====
+commit-convention: pass
+build-and-test: pass
+dependency-review: pass (no dependency change)

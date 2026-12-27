@@ -1,0 +1,433 @@
+time="2026-12-21T21:43:30+03:00" level=info msg="Using docker host 'npipe:////./pipe/docker_engine', and daemon socket '//var/run/docker.sock'"
+[quality/build-and-test       ] ⭐ Run Set up job
+[quality/docker-build-and-scan] ⭐ Run Set up job
+[quality/build-and-test       ] 🚀  Start image=catthehacker/ubuntu:act-latest
+[quality/docker-build-and-scan] 🚀  Start image=catthehacker/ubuntu:act-latest
+[quality/build-and-test       ]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+[quality/docker-build-and-scan]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+[quality/docker-build-and-scan]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="toolmate_sonar"
+[quality/build-and-test       ]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="toolmate_sonar"
+[quality/docker-build-and-scan]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="toolmate_sonar"
+[quality/build-and-test       ]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="toolmate_sonar"
+[quality/docker-build-and-scan]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[quality/build-and-test       ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[quality/docker-build-and-scan]   ✅  Success - Set up job
+[quality/build-and-test       ]   ✅  Success - Set up job
+[quality/docker-build-and-scan] ⭐ Run Main actions/checkout@v7
+[quality/build-and-test       ]   ☁  git clone 'https://github.com/actions/setup-node' # ref=v7
+[quality/docker-build-and-scan]   🐳  docker cp src=D:\TA\Quality\toolmate\. dst=/mnt/d/TA/Quality/toolmate
+[quality/docker-build-and-scan]   ✅  Success - Main actions/checkout@v7 [146.9724ms]
+[quality/docker-build-and-scan] ⭐ Run Main Build test stage, runtime image and run the Trivy gate
+[quality/docker-build-and-scan]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/1] user= workdir=
+[quality/docker-build-and-scan]   | #0 building with "default" instance using docker driver
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #1 [internal] load build definition from Dockerfile
+[quality/docker-build-and-scan]   | #1 transferring dockerfile: 1.69kB done
+[quality/docker-build-and-scan]   | #1 DONE 0.0s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[quality/docker-build-and-scan]   | #2 DONE 0.8s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[quality/docker-build-and-scan]   | #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+[quality/docker-build-and-scan]   | #3 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #4 [internal] load metadata for docker.io/library/node:22-alpine
+[quality/docker-build-and-scan]   | #4 DONE 0.7s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #5 [internal] load .dockerignore
+[quality/docker-build-and-scan]   | #5 transferring context: 188B done
+[quality/docker-build-and-scan]   | #5 DONE 0.0s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #6 [deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+[quality/docker-build-and-scan]   | #6 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+[quality/docker-build-and-scan]   | #6 DONE 0.0s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #7 [internal] load build context
+[quality/docker-build-and-scan]   | #7 transferring context: 274.90kB 0.0s done
+[quality/docker-build-and-scan]   | #7 DONE 0.0s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #8 [test 3/4] COPY tests ./tests
+[quality/docker-build-and-scan]   | #8 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #9 [test 1/4] COPY eslint.config.js jest.config.js ./
+[quality/docker-build-and-scan]   | #9 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #10 [deps 2/4] WORKDIR /app
+[quality/docker-build-and-scan]   | #10 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #11 [deps 4/4] RUN npm ci --no-audit --no-fund
+[quality/docker-build-and-scan]   | #11 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #12 [test 2/4] COPY src ./src
+[quality/docker-build-and-scan]   | #12 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #13 [deps 3/4] COPY package.json package-lock.json ./
+[quality/docker-build-and-scan]   | #13 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #14 [test 4/4] RUN npm run lint && npm run test:ci
+[quality/docker-build-and-scan]   | #14 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #15 exporting to image
+[quality/docker-build-and-scan]   | #15 exporting layers done
+[quality/docker-build-and-scan]   | #15 exporting manifest sha256:d91078ce5664623e7aab1881433dc245233ec9f391f54e8723498b4684c47ae9 done
+[quality/docker-build-and-scan]   | #15 exporting config sha256:b63b6d986136d445c61cbffa5c669af975f7d9ee5e00b332869dc01d622e84ed done
+[quality/docker-build-and-scan]   | #15 exporting attestation manifest sha256:1c08ab1a0add5e5413856fc33642fa3d5bbb9da0af1129cdec93335df9e1814d 0.0s done
+[quality/docker-build-and-scan]   | #15 exporting manifest list sha256:2bfddd22cf43b2d27ead13197fc2c51794a3c792a13bdab19392c3ff58bd67d7 done
+[quality/docker-build-and-scan]   | #15 naming to docker.io/library/toolmate-api:test done
+[quality/docker-build-and-scan]   | #15 unpacking to docker.io/library/toolmate-api:test done
+[quality/docker-build-and-scan]   | #15 DONE 0.1s
+[quality/docker-build-and-scan]   | #0 building with "default" instance using docker driver
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #1 [internal] load build definition from Dockerfile
+[quality/docker-build-and-scan]   | #1 transferring dockerfile: 1.69kB done
+[quality/docker-build-and-scan]   | #1 DONE 0.0s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[quality/docker-build-and-scan]   | #2 DONE 0.2s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[quality/docker-build-and-scan]   | #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+[quality/docker-build-and-scan]   | #3 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #4 [internal] load metadata for docker.io/library/node:22-alpine
+[quality/docker-build-and-scan]   | #4 DONE 0.2s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #5 [internal] load .dockerignore
+[quality/docker-build-and-scan]   | #5 transferring context: 188B done
+[quality/docker-build-and-scan]   | #5 DONE 0.0s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #6 [internal] load build context
+[quality/docker-build-and-scan]   | #6 transferring context: 686B done
+[quality/docker-build-and-scan]   | #6 DONE 0.0s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #7 [prod-deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+[quality/docker-build-and-scan]   | #7 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+[quality/docker-build-and-scan]   | #7 DONE 0.0s
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #8 [runtime 2/6] RUN apk upgrade --no-cache  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-*  && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
+[quality/docker-build-and-scan]   | #8 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #9 [runtime 3/6] WORKDIR /app
+[quality/docker-build-and-scan]   | #9 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #10 [runtime 4/6] COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+[quality/docker-build-and-scan]   | #10 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #11 [prod-deps 3/4] COPY package.json package-lock.json ./
+[quality/docker-build-and-scan]   | #11 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #12 [prod-deps 2/4] WORKDIR /app
+[quality/docker-build-and-scan]   | #12 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #13 [prod-deps 4/4] RUN npm ci --omit=dev --no-audit --no-fund
+[quality/docker-build-and-scan]   | #13 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #14 [runtime 5/6] COPY --chown=node:node package.json ./
+[quality/docker-build-and-scan]   | #14 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #15 [runtime 6/6] COPY --chown=node:node src ./src
+[quality/docker-build-and-scan]   | #15 CACHED
+[quality/docker-build-and-scan]   | 
+[quality/docker-build-and-scan]   | #16 exporting to image
+[quality/docker-build-and-scan]   | #16 exporting layers done
+[quality/docker-build-and-scan]   | #16 exporting manifest sha256:54f4162b755f2f4ef54dd0218b815cb544670e7ba44c753362809e91197d4ef9 done
+[quality/docker-build-and-scan]   | #16 exporting config sha256:8688320c377fa0cace5a4bf60a4d4d8e5bd94a3bf653ed85f222590f81b98385 done
+[quality/docker-build-and-scan]   | #16 exporting attestation manifest sha256:68a6ebf9d7b003086c0e36c0a96230ded075ede0b29a381ba7737d5be1131760 0.0s done
+[quality/docker-build-and-scan]   | #16 exporting manifest list sha256:5b0d69bf6cf8a4f791aeca3f044eb52006c4e17ebc33ca2b7a8577853926127a done
+[quality/docker-build-and-scan]   | #16 naming to docker.io/library/toolmate-api:local
+[quality/docker-build-and-scan]   | #16 naming to docker.io/library/toolmate-api:local done
+[quality/docker-build-and-scan]   | #16 unpacking to docker.io/library/toolmate-api:local done
+[quality/docker-build-and-scan]   | #16 DONE 0.1s
+[quality/docker-build-and-scan]   | --- Trivy report (HIGH, CRITICAL) ---
+[quality/docker-build-and-scan]   | --- Trivy gate: CRITICAL with a fix available ---
+[quality/build-and-test       ]   ☁  git clone 'https://github.com/actions/upload-artifact' # ref=v7
+[quality/docker-build-and-scan]   | Trivy gate passed: 0 fixable critical vulnerabilities
+[quality/docker-build-and-scan]   ✅  Success - Main Build test stage, runtime image and run the Trivy gate [4.0935389s]
+[quality/docker-build-and-scan] ⭐ Run Complete job
+[quality/docker-build-and-scan] Cleaning up container for job docker-build-and-scan
+[quality/docker-build-and-scan]   ✅  Success - Complete job
+[quality/docker-build-and-scan] 🏁  Job succeeded
+[quality/build-and-test       ] ⭐ Run Main actions/checkout@v7
+[quality/build-and-test       ]   🐳  docker cp src=D:\TA\Quality\toolmate\. dst=/mnt/d/TA/Quality/toolmate
+[quality/build-and-test       ]   ✅  Success - Main actions/checkout@v7 [106.0743ms]
+[quality/build-and-test       ] ⭐ Run Main actions/setup-node@v7
+[quality/build-and-test       ]   🐳  docker cp src=C:\Users\MR\.cache\act/actions-setup-node@v7/ dst=/var/run/act/actions/actions-setup-node@v7/
+[quality/build-and-test       ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/actions-setup-node@v7/dist/setup/index.js] user= workdir=
+[quality/build-and-test       ]   | Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+[quality/build-and-test       ]   ❓  ::group::Environment details
+[quality/build-and-test       ]   | node: v22.24.0
+[quality/build-and-test       ]   | npm: 10.9.9
+[quality/build-and-test       ]   | yarn: 
+[quality/build-and-test       ]   ❓  ::endgroup::
+[quality/build-and-test       ]   | [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+[quality/build-and-test       ]   | /root/.npm
+[quality/build-and-test       ]   | npm cache is not found
+[quality/build-and-test       ]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/tsc.json
+[quality/build-and-test       ]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/eslint-stylish.json
+[quality/build-and-test       ]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/eslint-compact.json
+[quality/build-and-test       ]   ✅  Success - Main actions/setup-node@v7 [7.1477481s]
+[quality/build-and-test       ]   ⚙  ::set-output:: cache-primary-key=node-cache-Linux-x64-npm-618073fdae5dda1b81123457af04d68af962e88da58ab7496aa1c46ebe3f61ce
+[quality/build-and-test       ]   ⚙  ::set-output:: cache-hit=false
+[quality/build-and-test       ]   ⚙  ::set-output:: cache-matched-key=
+[quality/build-and-test       ]   ⚙  ::set-output:: node-version=v22.24.0
+[quality/build-and-test       ]   ⚙  ::add-path:: /opt/hostedtoolcache/node/22.24.0/x64/bin
+[quality/build-and-test       ] ⭐ Run Main Install from lockfile
+[quality/build-and-test       ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[quality/build-and-test       ]   | npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[quality/build-and-test       ]   | npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | added 454 packages, and audited 455 packages in 5s
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | 87 packages are looking for funding
+[quality/build-and-test       ]   |   run `npm fund` for details
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | 18 moderate severity vulnerabilities
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | To address issues that do not require attention, run:
+[quality/build-and-test       ]   |   npm audit fix
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | To address all issues (including breaking changes), run:
+[quality/build-and-test       ]   |   npm audit fix --force
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | Run `npm audit` for details.
+[quality/build-and-test       ]   ✅  Success - Main Install from lockfile [4.9017384s]
+[quality/build-and-test       ] ⭐ Run Main Lint (ESLint, complexity <= 10)
+[quality/build-and-test       ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | > toolmate@1.0.0 lint
+[quality/build-and-test       ]   | > eslint .
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   ✅  Success - Main Lint (ESLint, complexity <= 10) [503.1002ms]
+[quality/build-and-test       ] ⭐ Run Main Unit and API tests with coverage (fails below 80 % lines)
+[quality/build-and-test       ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/4] user= workdir=
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | > toolmate@1.0.0 test:ci
+[quality/build-and-test       ]   | > jest --ci --coverage
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | PASS tests/unit/bookingRules.test.js
+[quality/build-and-test       ]   | PASS tests/app.test.js
+[quality/build-and-test       ]   | PASS tests/f1.verification.test.js
+[quality/build-and-test       ]   | PASS tests/f5.handover.test.js
+[quality/build-and-test       ]   | PASS tests/f3.search.test.js
+[quality/build-and-test       ]   | PASS tests/f4.booking.test.js
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | =============================== Coverage summary ===============================
+[quality/build-and-test       ]   | Statements   : 100% ( 266/266 )
+[quality/build-and-test       ]   | Branches     : 96.52% ( 111/115 )
+[quality/build-and-test       ]   | Functions    : 100% ( 65/65 )
+[quality/build-and-test       ]   | Lines        : 100% ( 252/252 )
+[quality/build-and-test       ]   | ================================================================================
+[quality/build-and-test       ]   | 
+[quality/build-and-test       ]   | Test Suites: 6 passed, 6 total
+[quality/build-and-test       ]   | Tests:       36 passed, 36 total
+[quality/build-and-test       ]   | Snapshots:   0 total
+[quality/build-and-test       ]   | Time:        0.906 s
+[quality/build-and-test       ]   | Ran all test suites.
+[quality/build-and-test       ]   ✅  Success - Main Unit and API tests with coverage (fails below 80 % lines) [1.3200143s]
+[quality/build-and-test       ] ⭐ Run Post actions/setup-node@v7
+[quality/build-and-test       ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/actions-setup-node@v7/dist/cache-save/index.js] user= workdir=
+[quality/build-and-test       ]   | [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /mnt/d/TA/Quality/toolmate --files-from manifest.txt --use-compress-program zstdmt
+[quality/build-and-test       ]   | Cache Size: ~15 MB (15326390 B)
+[quality/build-and-test       ]   | Cache saved successfully
+[quality/build-and-test       ]   | Cache saved with the key: node-cache-Linux-x64-npm-618073fdae5dda1b81123457af04d68af962e88da58ab7496aa1c46ebe3f61ce
+[quality/build-and-test       ]   ✅  Success - Post actions/setup-node@v7 [407.4711ms]
+[quality/build-and-test       ] ⭐ Run Complete job
+[quality/build-and-test       ] Cleaning up container for job build-and-test
+[quality/build-and-test       ]   ✅  Success - Complete job
+[quality/build-and-test       ] 🏁  Job succeeded
+[quality/sonarqube-quality-gate] ⭐ Run Set up job
+[quality/sonarqube-quality-gate] 🚀  Start image=catthehacker/ubuntu:act-latest
+[quality/sonarqube-quality-gate]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+[quality/sonarqube-quality-gate]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="toolmate_sonar"
+[quality/sonarqube-quality-gate]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="toolmate_sonar"
+[quality/sonarqube-quality-gate]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[quality/sonarqube-quality-gate]   ✅  Success - Set up job
+[quality/sonarqube-quality-gate]   ☁  git clone 'https://github.com/actions/download-artifact' # ref=v8
+[quality/sonarqube-quality-gate]   ☁  git clone 'https://github.com/SonarSource/sonarqube-scan-action' # ref=v9
+[quality/sonarqube-quality-gate] ⭐ Run Main actions/checkout@v7
+[quality/sonarqube-quality-gate]   🐳  docker cp src=D:\TA\Quality\toolmate\. dst=/mnt/d/TA/Quality/toolmate
+[quality/sonarqube-quality-gate]   ✅  Success - Main actions/checkout@v7 [116.7803ms]
+[quality/sonarqube-quality-gate] ⭐ Run Main Regenerate coverage (local act runs only)
+[quality/sonarqube-quality-gate]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[quality/sonarqube-quality-gate]   | npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[quality/sonarqube-quality-gate]   | npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | added 454 packages, and audited 455 packages in 4s
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | 87 packages are looking for funding
+[quality/sonarqube-quality-gate]   |   run `npm fund` for details
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | 18 moderate severity vulnerabilities
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | To address all issues (including breaking changes), run:
+[quality/sonarqube-quality-gate]   |   npm audit fix --force
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | Run `npm audit` for details.
+[quality/sonarqube-quality-gate]   | npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+[quality/sonarqube-quality-gate]   | npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+[quality/sonarqube-quality-gate]   | npm warn install-scripts
+[quality/sonarqube-quality-gate]   | npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | > toolmate@1.0.0 test:ci
+[quality/sonarqube-quality-gate]   | > jest --ci --coverage
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | PASS tests/unit/bookingRules.test.js
+[quality/sonarqube-quality-gate]   | PASS tests/app.test.js
+[quality/sonarqube-quality-gate]   | PASS tests/f1.verification.test.js
+[quality/sonarqube-quality-gate]   | PASS tests/f5.handover.test.js
+[quality/sonarqube-quality-gate]   | PASS tests/f4.booking.test.js
+[quality/sonarqube-quality-gate]   | PASS tests/f3.search.test.js
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | =============================== Coverage summary ===============================
+[quality/sonarqube-quality-gate]   | Statements   : 100% ( 266/266 )
+[quality/sonarqube-quality-gate]   | Branches     : 96.52% ( 111/115 )
+[quality/sonarqube-quality-gate]   | Functions    : 100% ( 65/65 )
+[quality/sonarqube-quality-gate]   | Lines        : 100% ( 252/252 )
+[quality/sonarqube-quality-gate]   | ================================================================================
+[quality/sonarqube-quality-gate]   | 
+[quality/sonarqube-quality-gate]   | Test Suites: 6 passed, 6 total
+[quality/sonarqube-quality-gate]   | Tests:       36 passed, 36 total
+[quality/sonarqube-quality-gate]   | Snapshots:   0 total
+[quality/sonarqube-quality-gate]   | Time:        0.926 s
+[quality/sonarqube-quality-gate]   | Ran all test suites.
+[quality/sonarqube-quality-gate]   ✅  Success - Main Regenerate coverage (local act runs only) [5.5994305s]
+[quality/sonarqube-quality-gate] ⭐ Run Main SonarQube scan and quality gate (fails the job when ToolMate Gate fails)
+[quality/sonarqube-quality-gate]   🐳  docker cp src=C:\Users\MR\.cache\act/SonarSource-sonarqube-scan-action@v9/ dst=/var/run/act/actions/SonarSource-sonarqube-scan-action@v9/
+[quality/sonarqube-quality-gate]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/SonarSource-sonarqube-scan-action@v9/dist/index.js] user= workdir=
+[quality/sonarqube-quality-gate]   | Installing Sonar Scanner CLI 8.5.0.16571 for linux-x64...
+[quality/sonarqube-quality-gate]   | Downloading from: https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.5.0.16571-linux-x64.zip
+[quality/sonarqube-quality-gate]   | Downloading signature from: https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.5.0.16571-linux-x64.zip.asc
+[quality/sonarqube-quality-gate]   | Importing SonarSource public key from https://binaries.sonarsource.com/sonarsource-public.key...
+[quality/sonarqube-quality-gate]   | [command]/usr/bin/gpg --homedir /tmp/gpg-8e9936a8 --batch --import -
+[quality/sonarqube-quality-gate]   | gpg: key 1DB198F93525EC1A: public key "SonarSource Sàrl <infra@sonarsource.com>" imported
+[quality/sonarqube-quality-gate]   | gpg: Total number processed: 1
+[quality/sonarqube-quality-gate]   | gpg:               imported: 1
+[quality/sonarqube-quality-gate]   | ✓ SonarSource public key imported successfully
+[quality/sonarqube-quality-gate]   | Verifying GPG signature...
+[quality/sonarqube-quality-gate]   | [command]/usr/bin/gpg --homedir /tmp/gpg-8e9936a8 --batch --verify /tmp/da000b5e-9711-4d4b-8298-a1b194ff4d27 /tmp/5a330957-f6b0-4b84-b036-73785b1c0a7e
+[quality/sonarqube-quality-gate]   | gpg: Signature made Fri Nov 20 17:25:17 2026 UTC
+[quality/sonarqube-quality-gate]   | gpg:                using RSA key F6584CC541E37D13894E7F88ECAFEC56B7CA31C7
+[quality/sonarqube-quality-gate]   | gpg: Good signature from "SonarSource Sàrl <infra@sonarsource.com>" [unknown]
+[quality/sonarqube-quality-gate]   | gpg: WARNING: This key is not certified with a trusted signature!
+[quality/sonarqube-quality-gate]   | gpg:          There is no indication that the signature belongs to the owner.
+[quality/sonarqube-quality-gate]   | Primary key fingerprint: 679F 1EE9 2B19 609D E816  FDE8 1DB1 98F9 3525 EC1A
+[quality/sonarqube-quality-gate]   |      Subkey fingerprint: F658 4CC5 41E3 7D13 894E  7F88 ECAF EC56 B7CA 31C7
+[quality/sonarqube-quality-gate]   | ✓ GPG signature verification passed
+[quality/sonarqube-quality-gate]   | [command]/usr/bin/unzip -o -q /tmp/5a330957-f6b0-4b84-b036-73785b1c0a7e.zip
+[quality/sonarqube-quality-gate]   | Sonar Scanner CLI cached to: /opt/hostedtoolcache/sonar-scanner-cli/8.5.0-build.16571/linux-x64
+[quality/sonarqube-quality-gate]   | [command]/opt/hostedtoolcache/sonar-scanner-cli/8.5.0-build.16571/linux-x64/bin/sonar-scanner -Dsonar.projectBaseDir=. -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300
+[quality/sonarqube-quality-gate]   | 18:44:25.595 INFO  Scanner configuration file: /opt/hostedtoolcache/sonar-scanner-cli/8.5.0-build.16571/linux-x64/conf/sonar-scanner.properties
+[quality/sonarqube-quality-gate]   | 18:44:25.598 INFO  Project root configuration file: /mnt/d/TA/Quality/toolmate/sonar-project.properties
+[quality/sonarqube-quality-gate]   | 18:44:25.607 INFO  SonarScanner CLI 8.5.0.16571
+[quality/sonarqube-quality-gate]   | 18:44:25.613 INFO  Linux 6.6.114.1-microsoft-standard-WSL2 amd64
+[quality/sonarqube-quality-gate]   | 18:44:27.338 INFO  Communicating with SonarQube Community Build 26.12.0.136340
+[quality/sonarqube-quality-gate]   | 18:44:27.339 INFO  JRE provisioning: os[linux], arch[x86_64]
+[quality/sonarqube-quality-gate]   | 18:44:28.715 INFO  Starting SonarScanner Engine...
+[quality/sonarqube-quality-gate]   | 18:44:28.716 INFO  Java 21.0.13.1 Eclipse Adoptium (64-bit)
+[quality/sonarqube-quality-gate]   | 18:44:30.452 INFO  Load global settings
+[quality/sonarqube-quality-gate]   | 18:44:30.527 INFO  Load global settings (done) | time=75ms
+[quality/sonarqube-quality-gate]   | 18:44:30.533 INFO  Server id: 303924D4-AaKZ3buN_ZKuWGHgs27d
+[quality/sonarqube-quality-gate]   | 18:44:30.537 INFO  Found an active CI vendor: 'Github Actions'
+[quality/sonarqube-quality-gate]   | 18:44:30.719 INFO  Loading required plugins
+[quality/sonarqube-quality-gate]   | 18:44:30.719 INFO  Load plugins index
+[quality/sonarqube-quality-gate]   | 18:44:30.731 INFO  Load plugins index (done) | time=10ms
+[quality/sonarqube-quality-gate]   | 18:44:30.731 INFO  Load/download plugins
+[quality/sonarqube-quality-gate]   | 18:44:30.966 INFO  Load/download plugins (done) | time=236ms
+[quality/sonarqube-quality-gate]   | 18:44:31.143 INFO  Load project settings for component key: 'toolmate'
+[quality/sonarqube-quality-gate]   | 18:44:31.156 INFO  Load project settings for component key: 'toolmate' (done) | time=12ms
+[quality/sonarqube-quality-gate]   | 18:44:31.166 INFO  Process project properties
+[quality/sonarqube-quality-gate]   | 18:44:31.242 INFO  Process project properties (done) | time=76ms
+[quality/sonarqube-quality-gate]   | 18:44:31.248 INFO  Project key: toolmate
+[quality/sonarqube-quality-gate]   | 18:44:31.249 INFO  Base dir: /mnt/d/TA/Quality/toolmate
+[quality/sonarqube-quality-gate]   | 18:44:31.249 INFO  Working dir: /mnt/d/TA/Quality/toolmate/.scannerwork
+[quality/sonarqube-quality-gate]   | 18:44:31.271 INFO  Load quality profiles
+[quality/sonarqube-quality-gate]   | 18:44:31.294 INFO  Load quality profiles (done) | time=23ms
+[quality/sonarqube-quality-gate]   | 18:44:31.310 INFO  Load active rules
+[quality/sonarqube-quality-gate]   | 18:44:31.394 INFO  Load active rules (done) | time=83ms
+[quality/sonarqube-quality-gate]   | 18:44:31.399 INFO  Load analysis cache
+[quality/sonarqube-quality-gate]   | 18:44:31.409 INFO  Load analysis cache | time=11ms
+[quality/sonarqube-quality-gate]   | 18:44:31.454 INFO  Preprocessing files...
+[quality/sonarqube-quality-gate]   | 18:44:31.475 INFO  1 language detected in 19 preprocessed files (done) | time=20ms
+[quality/sonarqube-quality-gate]   | 18:44:31.475 INFO  0 files ignored because of scm ignore settings
+[quality/sonarqube-quality-gate]   | 18:44:31.477 INFO  Loading plugins for detected languages
+[quality/sonarqube-quality-gate]   | 18:44:31.477 INFO  Load/download plugins
+[quality/sonarqube-quality-gate]   | 18:44:32.089 INFO  Load/download plugins (done) | time=612ms
+[quality/sonarqube-quality-gate]   | 18:44:32.169 INFO  Load project repositories
+[quality/sonarqube-quality-gate]   | 18:44:32.233 INFO  Load project repositories (done) | time=63ms
+[quality/sonarqube-quality-gate]   | 18:44:32.250 INFO  Indexing files...
+[quality/sonarqube-quality-gate]   | 18:44:32.250 INFO  Project configuration:
+[quality/sonarqube-quality-gate]   | 18:44:32.250 INFO    Excluded sources for coverage: src/server.js, src/store/mongoStore.js
+[quality/sonarqube-quality-gate]   | 18:44:32.258 INFO  19 files indexed (done) | time=9ms
+[quality/sonarqube-quality-gate]   | 18:44:32.259 INFO  Quality profile for js: ToolMate JS
+[quality/sonarqube-quality-gate]   | 18:44:32.261 INFO  ------------- Run sensors on module ToolMate
+[quality/sonarqube-quality-gate]   | 18:44:32.279 INFO  Load metrics repository
+[quality/sonarqube-quality-gate]   | 18:44:32.292 INFO  Load metrics repository (done) | time=12ms
+[quality/sonarqube-quality-gate]   | 18:44:32.469 INFO  Reflections took 38 ms to scan 1 urls, producing 30 keys and 313 values
+[quality/sonarqube-quality-gate]   | 18:44:32.526 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+[quality/sonarqube-quality-gate]   | 18:44:32.528 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=2ms
+[quality/sonarqube-quality-gate]   | 18:44:32.528 INFO  Sensor IaC hadolint report Sensor [iac]
+[quality/sonarqube-quality-gate]   | 18:44:32.528 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+[quality/sonarqube-quality-gate]   | 18:44:32.528 INFO  Sensor Java Config Sensor [iac]
+[quality/sonarqube-quality-gate]   | 18:44:32.528 INFO  There are no files to be analyzed for the Java language
+[quality/sonarqube-quality-gate]   | 18:44:32.529 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+[quality/sonarqube-quality-gate]   | 18:44:32.529 INFO  Sensor IaC Docker Sensor [iac]
+[quality/sonarqube-quality-gate]   | 18:44:32.530 INFO  There are no files to be analyzed for the Docker language
+[quality/sonarqube-quality-gate]   | 18:44:32.531 INFO  Sensor IaC Docker Sensor [iac] (done) | time=1ms
+[quality/sonarqube-quality-gate]   | 18:44:32.531 INFO  Sensor HTML [web]
+[quality/sonarqube-quality-gate]   | 18:44:32.536 INFO  Sensor HTML [web] (done) | time=5ms
+[quality/sonarqube-quality-gate]   | 18:44:32.536 INFO  Sensor JavaScript/TypeScript Coverage [javascript]
+[quality/sonarqube-quality-gate]   | 18:44:32.536 INFO  Analysing [/mnt/d/TA/Quality/toolmate/coverage/lcov.info]
+[quality/sonarqube-quality-gate]   | 18:44:32.567 INFO  Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=31ms
+[quality/sonarqube-quality-gate]   | 18:44:32.568 INFO  Sensor TextAndSecretsSensor [text]
+[quality/sonarqube-quality-gate]   | 18:44:32.577 INFO  Available processors: 20
+[quality/sonarqube-quality-gate]   | 18:44:32.578 INFO  Using 20 threads for analysis.
+[quality/sonarqube-quality-gate]   | 18:44:32.760 INFO  Start fetching files for the text and secrets analysis
+[quality/sonarqube-quality-gate]   | 18:44:32.765 INFO  Using Git CLI to retrieve dirty files
+[quality/sonarqube-quality-gate]   | 18:44:32.776 INFO  Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[quality/sonarqube-quality-gate]   | 18:44:32.776 INFO  Starting the text and secrets analysis
+[quality/sonarqube-quality-gate]   | 18:44:32.777 INFO  19 source files to be analyzed for the text and secrets analysis
+[quality/sonarqube-quality-gate]   | 18:44:32.795 INFO  19/19 source files have been analyzed for the text and secrets analysis
+[quality/sonarqube-quality-gate]   | 18:44:32.797 INFO  Sensor TextAndSecretsSensor [text] (done) | time=229ms
+[quality/sonarqube-quality-gate]   | 18:44:32.799 INFO  ------------- Run sensors on project
+[quality/sonarqube-quality-gate]   | 18:44:32.928 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript]
+[quality/sonarqube-quality-gate]   | 18:44:33.109 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+[quality/sonarqube-quality-gate]   | 18:44:33.109 INFO  Deploy location /root/.sonar/js/node-runtime, tagetRuntime: /root/.sonar/js/node-runtime/node,  version: /root/.sonar/js/node-runtime/version.txt
+[quality/sonarqube-quality-gate]   | 18:44:35.203 INFO  Using embedded Node.js runtime.
+[quality/sonarqube-quality-gate]   | 18:44:35.203 INFO  Using Node.js executable: '/root/.sonar/js/node-runtime/node'.
+[quality/sonarqube-quality-gate]   | 18:44:36.962 INFO  Memory configuration: OS (15835 MB), Node.js (4288 MB).
+[quality/sonarqube-quality-gate]   | 18:44:36.969 INFO  gRPC analyze-project server listening on 127.0.0.1:39389
+[quality/sonarqube-quality-gate]   | 18:44:37.104 INFO  Plugin version: [14.6.0.46571]
+[quality/sonarqube-quality-gate]   | 18:44:38.683 INFO  Found 0 tsconfig.json file(s): []
+[quality/sonarqube-quality-gate]   | 18:44:39.594 INFO  19 source files to be analyzed
+[quality/sonarqube-quality-gate]   | 18:44:39.594 INFO  Analyzing 19 file(s) using default options [lib: lib.es2024.d.ts, lib.dom.d.ts]
+[quality/sonarqube-quality-gate]   | 18:44:39.594 INFO  19/19 source files have been analyzed
+[quality/sonarqube-quality-gate]   | 18:44:39.601 INFO  Hit the cache for 0 out of 19
+[quality/sonarqube-quality-gate]   | 18:44:39.601 INFO  Miss the cache for 19 out of 19: ANALYSIS_MODE_INELIGIBLE [19/19]
+[quality/sonarqube-quality-gate]   | 18:44:39.601 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=6673ms
+[quality/sonarqube-quality-gate]   | 18:44:39.602 INFO  Sensor IaC Project Sensor [iac]
+[quality/sonarqube-quality-gate]   | 18:44:39.602 INFO  Sensor IaC Project Sensor [iac] (done) | time=0ms
+[quality/sonarqube-quality-gate]   | 18:44:39.603 INFO  Sensor Zero Coverage Sensor
+[quality/sonarqube-quality-gate]   | 18:44:39.603 INFO  Sensor Zero Coverage Sensor (done) | time=0ms
+[quality/sonarqube-quality-gate]   | 18:44:39.603 INFO  ------------- Gather SCA dependencies on project
+[quality/sonarqube-quality-gate]   | 18:44:39.606 INFO  Dependency analysis skipped
+[quality/sonarqube-quality-gate]   | 18:44:39.612 INFO  CPD Executor 1 file had no CPD blocks
+[quality/sonarqube-quality-gate]   | 18:44:39.612 INFO  CPD Executor Calculating CPD for 11 files
+[quality/sonarqube-quality-gate]   | 18:44:39.618 INFO  CPD Executor CPD calculation finished (done) | time=6ms
+[quality/sonarqube-quality-gate]   | 18:44:39.621 INFO  SCM revision ID 'adf62934cc5cce56f520c9d590ad26d0cf6145e5'
+[quality/sonarqube-quality-gate]   | 18:44:39.660 INFO  Analysis report generated in 39ms, dir size=238.4 kB
+[quality/sonarqube-quality-gate]   | 18:44:39.677 INFO  Analysis report compressed in 16ms, zip size=84.5 kB
+[quality/sonarqube-quality-gate]   | 18:44:39.709 INFO  Analysis report uploaded in 32ms
+[quality/sonarqube-quality-gate]   | 18:44:39.711 INFO  ------------- Check Quality Gate status
+[quality/sonarqube-quality-gate]   | 18:44:39.712 INFO  Waiting for the analysis report to be processed (max 300s)
+[quality/sonarqube-quality-gate]   | 18:44:44.744 INFO  QUALITY GATE STATUS: PASSED - View details on ***/dashboard?id=toolmate
+[quality/sonarqube-quality-gate]   | 18:44:44.806 INFO  Analysis total time: 16.058 s
+[quality/sonarqube-quality-gate]   | 18:44:44.821 INFO  SonarScanner Engine completed successfully
+[quality/sonarqube-quality-gate]   | 18:44:44.844 INFO  EXECUTION SUCCESS
+[quality/sonarqube-quality-gate]   | 18:44:44.845 INFO  Total time: 19.250s
+[quality/sonarqube-quality-gate]   ✅  Success - Main SonarQube scan and quality gate (fails the job when ToolMate Gate fails) [26.6128968s]
+[quality/sonarqube-quality-gate]   ⚙  ::add-path:: /opt/hostedtoolcache/sonar-scanner-cli/8.5.0-build.16571/linux-x64/bin
+[quality/sonarqube-quality-gate] ⭐ Run Complete job
+[quality/sonarqube-quality-gate] Cleaning up container for job sonarqube-quality-gate
+[quality/sonarqube-quality-gate]   ✅  Success - Complete job
+[quality/sonarqube-quality-gate] 🏁  Job succeeded

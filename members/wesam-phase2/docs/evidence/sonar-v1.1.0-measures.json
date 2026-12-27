@@ -1,0 +1,72 @@
+{
+    "component": {
+        "key": "toolmate",
+        "name": "ToolMate",
+        "qualifier": "TRK",
+        "measures": [
+            {
+                "metric": "coverage",
+                "value": "98.9",
+                "bestValue": false
+            },
+            {
+                "metric": "complexity",
+                "value": "204"
+            },
+            {
+                "metric": "duplicated_lines_density",
+                "value": "0.0",
+                "bestValue": true
+            },
+            {
+                "metric": "software_quality_security_rating",
+                "value": "1.0",
+                "bestValue": true
+            },
+            {
+                "metric": "software_quality_security_issues",
+                "value": "0",
+                "bestValue": true
+            },
+            {
+                "metric": "security_hotspots",
+                "value": "0",
+                "bestValue": true
+            },
+            {
+                "metric": "sqale_index",
+                "value": "0",
+                "bestValue": true
+            },
+            {
+                "metric": "software_quality_reliability_issues",
+                "value": "0",
+                "bestValue": true
+            },
+            {
+                "metric": "branch_coverage",
+                "value": "96.7",
+                "bestValue": false
+            },
+            {
+                "metric": "ncloc",
+                "value": "673"
+            },
+            {
+                "metric": "software_quality_maintainability_issues",
+                "value": "0",
+                "bestValue": true
+            },
+            {
+                "metric": "software_quality_reliability_rating",
+                "value": "1.0",
+                "bestValue": true
+            },
+            {
+                "metric": "software_quality_maintainability_rating",
+                "value": "1.0",
+                "bestValue": true
+            }
+        ]
+    }
+}

@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.env
+.scannerwork/
+*.log
+.secrets
+
+# Evidence logs are configuration status records and are committed
+!docs/evidence/*.log
+!docs/audits/*.log

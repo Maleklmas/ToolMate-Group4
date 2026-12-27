@@ -33,3 +33,8 @@ The evidence folder is maintained locally at:
 | E-AUDIT03 | `25-defect-timestamps.csv` | Actual issue lifecycle timestamps and MTTR |
 | E-AUDIT04 | `26-npm-vulnerability-details.csv` | Current npm audit package findings |
 | E-AUDIT05 | GitHub Actions run `52156600559` | Latest inspected main pipeline run |
+
+| E-WESAM01 | `members/wesam-phase2/docs/Wesam-Phase2-Individual-Implementation-Note.docx` | Wesam's Phase 2 individual implementation note |
+| E-WESAM02 | `members/wesam-phase2/docs/evidence/` | Original Phase 2 CI, audit, SonarQube and Docker evidence |
+| E-WESAM03 | `members/wesam-phase2/` | Imported source code and test suite |
+| E-WESAM04 | `wesam-integration.md` | Group integration and shared CI design |

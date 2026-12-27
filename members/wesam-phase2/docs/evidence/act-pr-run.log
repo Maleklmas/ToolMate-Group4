@@ -1,0 +1,19 @@
+time="2026-12-21T21:44:52+03:00" level=info msg="Using docker host 'npipe:////./pipe/docker_engine', and daemon socket 'npipe:////./pipe/docker_engine'"
+[quality/commit-convention] ⭐ Run Set up job
+[quality/commit-convention] 🚀  Start image=catthehacker/ubuntu:act-latest
+[quality/commit-convention]   🐳  docker pull image=catthehacker/ubuntu:act-latest platform= username= forcePull=true
+[quality/commit-convention]   🐳  docker create image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[quality/commit-convention]   🐳  docker run image=catthehacker/ubuntu:act-latest platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[quality/commit-convention]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[quality/commit-convention]   ✅  Success - Set up job
+[quality/commit-convention] ⭐ Run Main actions/checkout@v7
+[quality/commit-convention]   🐳  docker cp src=D:\TA\Quality\toolmate\. dst=/mnt/d/TA/Quality/toolmate
+[quality/commit-convention]   ✅  Success - Main actions/checkout@v7 [159.6605ms]
+[quality/commit-convention] ⭐ Run Main Every commit subject follows Conventional Commits
+[quality/commit-convention]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/1] user= workdir=
+[quality/commit-convention]   | commit-convention: all commit subjects follow Conventional Commits
+[quality/commit-convention]   ✅  Success - Main Every commit subject follows Conventional Commits [138.7153ms]
+[quality/commit-convention] ⭐ Run Complete job
+[quality/commit-convention] Cleaning up container for job commit-convention
+[quality/commit-convention]   ✅  Success - Complete job
+[quality/commit-convention] 🏁  Job succeeded

@@ -1,0 +1,61 @@
+# Configuration audit 2026-12-21T18:51:51Z at 8ddaea6 (chore/release-1.1.0)
+
+## PCA - physical configuration audit
+versions: package.json=1.1.0 sonar-project.properties=1.1.0 CHANGELOG=1.1.0
+[x] package.json, sonar.projectVersion and CHANGELOG agree
+[x] configuration item exists: src
+[x] configuration item exists: tests
+[x] configuration item exists: package.json
+[x] configuration item exists: package-lock.json
+[x] configuration item exists: eslint.config.js
+[x] configuration item exists: jest.config.js
+[x] configuration item exists: Dockerfile
+[x] configuration item exists: .dockerignore
+[x] configuration item exists: docker-compose.yml
+[x] configuration item exists: .env.example
+[x] configuration item exists: .github/workflows/quality.yml
+[x] configuration item exists: sonar-project.properties
+[x] configuration item exists: sonarqube/toolmate-gate.json
+[x] configuration item exists: sonarqube/toolmate-js-profile.xml
+[x] configuration item exists: .github/CODEOWNERS
+[x] configuration item exists: .github/ISSUE_TEMPLATE/defect.yml
+[x] configuration item exists: .github/ISSUE_TEMPLATE/change_request.yml
+[x] configuration item exists: .github/pull_request_template.md
+[x] configuration item exists: .github/dependabot.yml
+[x] configuration item exists: docs/repository-settings.md
+[x] configuration item exists: CHANGELOG.md
+[x] configuration item exists: .github/labels.yml
+[x] configuration item exists: docs/board.md
+[x] .env is not tracked
+[x] .secrets is not tracked
+[x] no SonarQube tokens in tracked files
+[x] no SonarQube tokens anywhere in history
+[x] local branch protection hooks active (core.hooksPath=.githooks)
+[x] every commit on main follows Conventional Commits
+[x] every commit reached main through a --no-ff merge of a PR
+[x] PR #6 has a filled PR record and a checks log
+[x] PR #5 has a filled PR record and a checks log
+[x] PR #4 has a filled PR record and a checks log
+[x] PR #3 has a filled PR record and a checks log
+[x] PR #2 has a filled PR record and a checks log
+[x] PR #1 has a filled PR record and a checks log
+[x] existing tags are annotated
+
+## FCA - functional configuration audit
+[x] lint clean (complexity <= 10)
+[x] all tests pass with coverage thresholds (lines >= 80 %)
+[x] test case TC-01 exists in tests/
+[x] test case TC-02 exists in tests/
+[x] test case TC-03 exists in tests/
+[x] test case TC-04 exists in tests/
+[x] test case TC-05 exists in tests/
+[x] test case TC-06 exists in tests/
+[x] test case TC-07 exists in tests/
+[x] test case TC-08 exists in tests/
+[x] test case TC-09 exists in tests/
+[x] test case TC-10 exists in tests/
+[x] test case TC-11 exists in tests/
+[x] no open S1/S2 defects
+[x] SonarQube gate and profile exports match plan 10.2 (6 conditions)
+
+Result: 53 passed, 0 failed
