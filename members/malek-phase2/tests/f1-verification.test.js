@@ -67,6 +67,20 @@ test.each([
     expect(res.status).toBe(400);
     expect(res.body.fields).toContain("email");
   });
+  test.each([
+    ["consecutive dots", "malek..test@toolmate.test"],
+    ["leading dot", ".malek@toolmate.test"],
+    ["trailing dot", "malek.@toolmate.test"],
+  ])("rejects invalid local part: %s", async (_description, email) => {
+    const res = await request(ctx.app).post("/api/users/register").send({
+      name: "Lina",
+      email,
+      houseNumber: "Villa 3",
+    });
+
+    expect(res.status).toBe(400);
+    expect(res.body.fields).toContain("email");
+  });
   test("rejects a duplicate email with 409", async () => {
     const body = {
       name: "Lina",

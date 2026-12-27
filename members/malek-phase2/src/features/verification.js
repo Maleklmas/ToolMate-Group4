@@ -23,6 +23,13 @@ function isValidDomain(domain) {
   );
 }
 
+function isValidLocalPart(localPart) {
+  return (
+    !localPart.startsWith(".") &&
+    !localPart.endsWith(".") &&
+    !localPart.includes("..")
+  );
+}
 function isValidEmail(email) {
   if (typeof email !== "string" || email.length === 0 || email.length > 254) {
     return false;
@@ -34,6 +41,8 @@ function isValidEmail(email) {
     return false;
   }
 
+  const localPart = email.slice(0, atIndex);
+  if (!isValidLocalPart(localPart)) return false;
   const domain = email.slice(atIndex + 1);
 
   if (!isValidDomain(domain)) return false;
