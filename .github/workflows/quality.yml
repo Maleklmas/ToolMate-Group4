@@ -1,0 +1,228 @@
+﻿name: ToolMate Phase 3 Quality Pipeline
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolmate-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-test:
+    name: build-and-test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: members/malek-phase2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: members/malek-phase2/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Tests and coverage
+        run: npm run test:ci
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage
+          path: members/malek-phase2/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 7
+
+  docker-build-and-scan:
+    name: docker-build-and-scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Docker test stage
+        run: |
+          docker build \
+            -f members/malek-phase2/Dockerfile \
+            --target test \
+            -t toolmate-api:test \
+            members/malek-phase2
+
+      - name: Docker runtime build
+        run: |
+          docker build \
+            -f members/malek-phase2/Dockerfile \
+            --target runtime \
+            -t toolmate-api:${{ github.sha }} \
+            members/malek-phase2
+
+      - name: Trivy vulnerability report
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: toolmate-api:${{ github.sha }}
+          format: sarif
+          output: trivy-results.sarif
+          severity: CRITICAL,HIGH
+          exit-code: "0"
+
+      - name: Upload Trivy report
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: trivy-security-report
+          path: trivy-results.sarif
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Trivy critical vulnerability gate
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: toolmate-api:${{ github.sha }}
+          format: table
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+  dependency-audit:
+    name: dependency-audit
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: members/malek-phase2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Dependency security audit
+        run: npm audit --audit-level=high
+
+  commit-convention:
+    name: commit-convention
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Validate PR commit messages
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="origin/${{ github.event.pull_request.base.ref }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          status=0
+
+          while IFS= read -r sha; do
+            [ -z "$sha" ] && continue
+            subject="$(git log -1 --format=%s "$sha")"
+            echo "Checking $sha: $subject"
+            bash members/malek-phase2/scripts/check-commit-msg.sh "$subject" || status=1
+          done < <(git rev-list --no-merges "$base..$head")
+
+          exit "$status"
+
+  pr-quality-gate:
+    name: PR Quality Gate
+    needs:
+      - build-and-test
+      - docker-build-and-scan
+      - dependency-audit
+      - commit-convention
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate required PR checks
+        shell: bash
+        env:
+          BUILD_RESULT: ${{ needs.build-and-test.result }}
+          DOCKER_RESULT: ${{ needs.docker-build-and-scan.result }}
+          AUDIT_RESULT: ${{ needs.dependency-audit.result }}
+          COMMIT_RESULT: ${{ needs.commit-convention.result }}
+        run: |
+          echo "Build and test: $BUILD_RESULT"
+          echo "Docker and scan: $DOCKER_RESULT"
+          echo "Dependency audit: $AUDIT_RESULT"
+          echo "Commit convention: $COMMIT_RESULT"
+
+          if [[ "$BUILD_RESULT" != "success" ||
+                "$DOCKER_RESULT" != "success" ||
+                "$AUDIT_RESULT" != "success" ||
+                "$COMMIT_RESULT" != "success" ]]; then
+            echo "PR QUALITY GATE FAILED"
+            exit 1
+          fi
+
+          echo "PR QUALITY GATE PASSED"
+
+  sonarqube-quality-gate:
+    name: sonarqube-quality-gate
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, windows, x64, toolmate-group4]
+    steps:
+      - name: Checkout full repository history
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Download coverage
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: coverage
+          path: members/malek-phase2/coverage
+
+      - name: Run local SonarQube analysis
+        shell: powershell
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:SONAR_TOKEN)) {
+              throw "SONAR_TOKEN repository secret is missing."
+          }
+
+          if (!(Test-Path "members/malek-phase2/coverage/lcov.info")) {
+              throw "Coverage report is missing."
+          }
+
+          $dockerArgs = @(
+              "run", "--rm",
+              "-e", "SONAR_HOST_URL=http://host.docker.internal:9000",
+              "-e", "SONAR_TOKEN",
+              "-v", "$($env:GITHUB_WORKSPACE):/usr/src",
+              "-w", "/usr/src/members/malek-phase2",
+              "sonarsource/sonar-scanner-cli:12.5",
+              "-Dsonar.qualitygate.wait=true",
+              "-Dsonar.qualitygate.timeout=300"
+          )
+
+          & docker @dockerArgs
+
+          if ($LASTEXITCODE -ne 0) {
+              exit $LASTEXITCODE
+          }
